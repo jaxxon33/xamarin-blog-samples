@@ -43,12 +43,26 @@ namespace MonkeyTweet
 
 			Tweets.Clear ();
 
+			// Empty placeholders keep the theming demo offline by default.
+			var consumerKey = string.Empty;
+			var consumerSecret = string.Empty;
+			if (string.IsNullOrWhiteSpace (consumerKey) || string.IsNullOrWhiteSpace (consumerSecret))
+			{
+				Tweets.Add (new Tweet {
+					Name = "MonkeyTweet",
+					Text = "Offline sample. Twitter credentials are not configured.",
+					Time = DateTime.Now
+				});
+				IsBusy = false;
+				return;
+			}
+
 			var auth = new ApplicationOnlyAuthorizer
 			{
 				CredentialStore = new InMemoryCredentialStore
 				{
-					ConsumerKey = "4a8c7X6NqcBT5GY6nWOX9b32P",
-					ConsumerSecret = "QOIvLNS05WfORaQTwvkaxnfH7Rejwi7NgBVUBudtJ0yhiFpCjL",
+					ConsumerKey = consumerKey,
+					ConsumerSecret = consumerSecret,
 				},
 			};
 
